@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>講義ポータル</title>
+<meta name="claude:search" content="経済学の講義とゼミで使う教材・課題・資料をまとめたポータルサイト。ゲーム理論とデータ分析の108ステップ教材へのリンクを大きなカードで並べ、その下に課題と資料の一覧を種類・科目・キーワードで絞り込んで表示する。クリーム色の地に紺の太い線、コバルト・コーラル・黄色の塗りを使った、丸みのあるポップなデザイン。">
+<meta name="description" content="安藤至大（日本大学経済学部）の講義とゼミで使う教材・課題・資料のポータル">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffcf5,#14173a);--surface:light-dark(#fff,#1f2452);--ink:light-dark(#1d2140,#fff8ea);--muted:light-dark(#4a4f6a,#c3c6e0);
+--line:var(--ink);--line-soft:light-dark(#d9d6e8,#3d4378);--shadow:light-dark(#1d2140,#070920);
+--accent:light-dark(#2747d6,#8fa6ff);--accent-soft:light-dark(#e7ecff,#2a3170);--band:light-dark(#2747d6,#232a6b);
+--coral:#ff6f59;--coral-ink:light-dark(#b8392a,#ff9a88);--coral-soft:light-dark(#ffe6e0,#4a2633);
+--yellow:#ffc83d;--yellow-soft:light-dark(#fff2c7,#3f3826);--green:#3ccf91;--green-soft:light-dark(#dcf7ea,#173d38);--navy:#1d2140;
+--head:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Noto Sans JP',sans-serif;
+--sans:'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Meiryo',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0}
+a{color:var(--accent)}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,16px)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#fff;padding-block:clamp(28px,5vw,56px) clamp(110px,14vw,150px)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(34px,5.2vw,52px);font-weight:900;line-height:1.05}
+.top p{margin:12px 0 0;max-width:38em;color:#fff;opacity:.92}
+.top nav{display:flex;flex-wrap:wrap;gap:10px}
+.top nav a{color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:999px;padding:8px 18px;font:700 15px/1.4 var(--head);text-decoration:none;box-shadow:3px 3px 0 var(--navy);min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--navy)}
+.who{font:700 14px/1.4 var(--head);color:#fff;display:inline-block;margin-bottom:10px;opacity:.95}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <span class="who">日本大学経済学部　安藤至大</span>
+      <h1>講義ポータル</h1>
+      <p>講義とゼミで使う教材・課題・資料をここにまとめています。教材はどれもブラウザだけで動き、登録はいりません。進み具合は使っている端末に保存されます。</p>
+    </div>
+    <nav aria-label="ページ内の移動">
+      <a href="#kyozai">教材</a>
+      <a href="#kadai">課題と資料</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.courses{margin-top:clamp(-130px,-12vw,-90px)}
+.courses h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:24px;box-shadow:5px 5px 0 var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translate(-2px,-2px) rotate(-.4deg)}
+.art{border-bottom:2px solid var(--line);height:168px;display:grid;place-items:center;padding:14px}
+.art svg{width:100%;height:100%;max-width:300px}
+.cobalt .art{background:#2747d6}.coral .art{background:var(--coral)}.yellow .art{background:var(--yellow)}.green .art{background:var(--green)}
+.body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.sticker{align-self:flex-start;font:700 14px/1.3 var(--head);color:var(--navy);border:2px solid var(--navy);border-radius:999px;padding:4px 12px;transform:rotate(-3deg);background:var(--yellow)}
+.cobalt .sticker{background:#e7ecff}.coral .sticker{background:#ffe6e0}.yellow .sticker{background:#fff2c7}.green .sticker{background:#dcf7ea}
+.card h3{font-size:clamp(23px,2.4vw,27px);font-weight:900}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:14px;margin:0}
+.meta b{color:var(--ink);font-weight:700}
+.card p.desc{margin:0}
+.nw{white-space:nowrap}
+.go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border:2px solid var(--navy);border-radius:999px;background:var(--yellow);color:var(--navy);font:900 16px/1 var(--head);text-decoration:none;box-shadow:4px 4px 0 var(--shadow)}
+.go:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--shadow)}
+.go:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--shadow)}
+.note{color:var(--muted);font-size:14px;margin:22px 0 0}
+</style>
+<section class="courses wrap" id="kyozai" aria-labelledby="kyozai-h">
+  <h2 id="kyozai-h">教材</h2>
+  <div class="grid" id="courseGrid"></div>
+</section>
+
+<style>
+.list{padding-block:clamp(44px,6vw,80px)}
+.list h2{font-size:clamp(28px,3.6vw,38px);font-weight:900}
+.list .lead{margin:8px 0 22px;color:var(--muted);max-width:40em}
+.tools{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:700 15px/1 var(--head);color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tools select,.tools input{font:16px var(--sans);color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:14px;min-height:44px;padding:0 12px}
+.tools input{flex:1 1 220px;max-width:340px}
+.rows{display:grid;gap:14px;list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:6px 20px;align-items:start;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:16px 20px}
+.row.past{opacity:.6}
+.date{font:700 15px/1.5 var(--head);color:var(--muted)}
+.kind{display:inline-block;font:700 13px/1 var(--head);color:var(--navy);border:2px solid var(--navy);border-radius:999px;padding:4px 10px;margin-right:8px;vertical-align:2px}
+.k-課題{background:var(--coral)}.k-資料{background:#8fa6ff}.k-お知らせ{background:var(--yellow)}
+.row h3{display:inline;font-size:19px;font-weight:700}
+.row h3 a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px}
+.row .sub{margin:4px 0 0;color:var(--muted);font-size:15px}
+.due{font:700 15px/1.4 var(--head);border-radius:12px;padding:6px 12px;white-space:nowrap;background:var(--accent-soft)}
+.due.soon{background:var(--coral);color:var(--navy)}
+.due.over{background:transparent;color:var(--muted);border:2px dashed var(--line-soft)}
+.new{font:700 13px/1 var(--head);color:var(--coral-ink);margin-left:6px}
+.empty{border:2px dashed var(--line-soft);border-radius:24px;padding:36px 24px;text-align:center;color:var(--muted);background:var(--surface)}
+.empty b{display:block;font:900 20px/1.4 var(--head);color:var(--ink);margin-bottom:6px}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.due{justify-self:start}}
+</style>
+<section class="list wrap" id="kadai" aria-labelledby="kadai-h">
+  <h2 id="kadai-h">課題と資料</h2>
+  <p class="lead">授業で出す課題と、配布する資料・お知らせの一覧です。課題は締切の近いものから並びます。</p>
+  <div class="tools">
+    <div class="chips" role="group" aria-label="種類で絞り込む" id="kindChips">
+      <button class="chip" type="button" data-kind="" aria-pressed="true">すべて</button>
+      <button class="chip" type="button" data-kind="課題" aria-pressed="false">課題</button>
+      <button class="chip" type="button" data-kind="資料" aria-pressed="false">資料</button>
+      <button class="chip" type="button" data-kind="お知らせ" aria-pressed="false">お知らせ</button>
+    </div>
+    <label for="course" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">科目</label>
+    <select id="course"><option value="">すべての科目</option></select>
+    <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">キーワード</label>
+    <input id="q" type="search" placeholder="キーワードで探す">
+  </div>
+  <ul class="rows" id="rows"></ul>
+  <div class="empty" id="empty" hidden></div>
+</section>
+
+<style>
+footer{border-top:2px solid var(--line);padding-block:28px 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<footer>
+  <div class="wrap">
+    <span>安藤至大（日本大学経済学部）</span>
+    <a href="https://munetomoando.net/">munetomoando.net</a>
+  </div>
+</footer>
+
+<script src="items.js"></script>
+<script>
+{
+const D = window.PORTAL || {courses: [], items: []};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^(https?:\/\/|\.{0,2}\/|#)/.test(u || '') ? u : '';
+
+/* 絵柄（教材カードの上の絵） */
+const ART = {
+  matrix: `<svg viewBox="0 0 300 140" role="img" aria-label="値下げ競争の利得表">
+    <g font-family="Zen Maru Gothic,sans-serif" font-weight="700">
+      <text x="196" y="18" fill="#fff" font-size="13" text-anchor="middle">隣の店</text>
+      <text x="150" y="38" fill="#fff" font-size="12" text-anchor="middle">据え置き</text>
+      <text x="242" y="38" fill="#fff" font-size="12" text-anchor="middle">値下げ</text>
+      <text x="96" y="74" fill="#fff" font-size="12" text-anchor="end">据え置き</text>
+      <text x="96" y="120" fill="#fff" font-size="12" text-anchor="end">値下げ</text>
+      <rect x="104" y="46" width="184" height="92" rx="10" fill="#fff" stroke="#1d2140" stroke-width="2"/>
+      <path d="M196 46v92M104 92h184" stroke="#1d2140" stroke-width="2"/>
+      <rect x="198" y="94" width="88" height="42" fill="#ffc83d"/>
+      <path d="M196 92v46M104 92h184" stroke="#1d2140" stroke-width="2"/>
+      <g font-size="18" text-anchor="middle"><text x="150" y="76" fill="#2747d6">5<tspan fill="#1d2140">, </tspan><tspan fill="#b8392a">5</tspan></text>
+      <text x="242" y="76" fill="#2747d6">2<tspan fill="#1d2140">, </tspan><tspan fill="#b8392a">7</tspan></text>
+      <text x="150" y="122" fill="#2747d6">7<tspan fill="#1d2140">, </tspan><tspan fill="#b8392a">2</tspan></text>
+      <text x="242" y="122" fill="#2747d6">3<tspan fill="#1d2140">, </tspan><tspan fill="#b8392a">3</tspan></text></g>
+      <text x="34" y="92" fill="#fff" font-size="13" transform="rotate(-90 34 92)" text-anchor="middle">自分の店</text>
+    </g></svg>`,
+  code: `<svg viewBox="0 0 300 140" role="img" aria-label="Rのコードと棒グラフ">
+    <rect x="8" y="8" width="168" height="124" rx="12" fill="#fff" stroke="#1d2140" stroke-width="2"/>
+    <path d="M8 32h168" stroke="#1d2140" stroke-width="2"/>
+    <circle cx="24" cy="20" r="4" fill="#ff6f59"/><circle cx="38" cy="20" r="4" fill="#ffc83d"/><circle cx="52" cy="20" r="4" fill="#3ccf91"/>
+    <g font-family="ui-monospace,Menlo,monospace" font-size="13">
+      <text x="20" y="56" fill="#1d2140">&gt; <tspan fill="#2747d6">mean</tspan>(wage)</text>
+      <text x="20" y="76" fill="#157a52">[1] 52.4</text>
+      <text x="20" y="98" fill="#1d2140">&gt; <tspan fill="#2747d6">lm</tspan>(y ~ x)</text>
+      <rect x="20" y="108" width="8" height="15" fill="#1d2140"/>
+    </g>
+    <g stroke="#1d2140" stroke-width="2">
+      <rect x="192" y="86" width="22" height="46" rx="4" fill="#fff"/>
+      <rect x="222" y="58" width="22" height="74" rx="4" fill="#2747d6"/>
+      <rect x="252" y="30" width="22" height="102" rx="4" fill="#ff6f59"/>
+      <path d="M186 132h102"/>
+    </g></svg>`,
+  shop: `<svg viewBox="0 0 300 140" role="img" aria-label="コンビニの店舗と売上のグラフ">
+    <g stroke="#1d2140" stroke-width="2">
+      <rect x="14" y="44" width="160" height="88" fill="#fff"/>
+      <path d="M8 44h172l-8-26H16z" fill="#2747d6"/>
+      <path d="M8 44c10 12 22 12 29 0c7 12 22 12 29 0c7 12 22 12 29 0c7 12 22 12 29 0c7 12 22 12 29 0c7 12 15 12 27 0" fill="#ffc83d"/>
+      <rect x="30" y="72" width="54" height="60" fill="#e7ecff"/>
+      <rect x="100" y="72" width="58" height="34" fill="#e7ecff"/>
+      <path d="M57 72v60"/>
+    </g>
+    <text x="94" y="36" fill="#fff" font-family="Zen Maru Gothic,sans-serif" font-weight="900" font-size="15" text-anchor="middle">Open24H</text>
+    <g stroke="#1d2140" stroke-width="2" fill="none">
+      <rect x="190" y="30" width="100" height="102" rx="12" fill="#fff"/>
+      <path d="M204 112l18-20l18 10l18-30l18-12" stroke="#2747d6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <circle cx="276" cy="60" r="5" fill="#ff6f59" stroke="#1d2140" stroke-width="2"/></svg>`
+};
+
+/* 教材カード */
+document.getElementById('courseGrid').innerHTML = D.courses.map(c => `
+  <article class="card ${esc(c.color || 'cobalt')}">
+    <div class="art">${ART[c.art] || ''}</div>
+    <div class="body">
+      <span class="sticker">${esc(c.subject)}</span>
+      <h3>${esc(c.title).replace(/(\d+ステップ)/, '<span class="nw">$1</span>')}</h3>
+      <p class="meta"><span><b>構成</b>　${esc(c.plan)}</span><span><b>対象</b>　${esc(c.who)}</span></p>
+      <p class="desc">${esc(c.desc)}</p>
+      <a class="go" href="${esc(safeUrl(c.url))}">はじめる<span aria-hidden="true">→</span></a>
+    </div>
+  </article>`).join('');
+
+/* 日付（今日はローカルの日付で比べる） */
+const parse = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const days = d => Math.round((d - today) / 864e5);
+const WD = ['日', '月', '火', '水', '木', '金', '土'];
+const fmt = d => `${d.getMonth() + 1}月${d.getDate()}日（${WD[d.getDay()]}）`;
+const fmtFull = d => `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+
+/* 課題と資料 */
+const items = (D.items || []).map(it => ({...it, d: parse(it.date), u: parse(it.due)}));
+const courseSel = document.getElementById('course');
+[...new Set(items.map(i => i.course).filter(Boolean))].sort().forEach(c => {
+  const o = document.createElement('option'); o.value = c; o.textContent = c; courseSel.append(o);
+});
+let kind = '';
+
+const order = (a, b) => {
+  const ao = a.u && days(a.u) >= 0, bo = b.u && days(b.u) >= 0;
+  if (ao !== bo) return ao ? -1 : 1;
+  if (ao) return a.u - b.u;
+  return (b.d || 0) - (a.d || 0);
+};
+
+function dueTag(u) {
+  if (!u) return '';
+  const n = days(u);
+  if (n < 0) return `<span class="due over">締切済み　${esc(fmt(u))}</span>`;
+  const left = n === 0 ? '今日まで' : n === 1 ? '明日まで' : `あと${n}日`;
+  return `<span class="due${n <= 3 ? ' soon' : ''}">締切 ${esc(fmt(u))}　${left}</span>`;
+}
+
+function draw() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const c = courseSel.value;
+  const shown = items.filter(i => (!kind || i.kind === kind) && (!c || i.course === c) &&
+    (!q || [i.title, i.desc, i.course].join(' ').toLowerCase().includes(q))).sort(order);
+  const rows = document.getElementById('rows'), empty = document.getElementById('empty');
+  rows.innerHTML = shown.map(i => {
+    const url = safeUrl(i.url);
+    const title = url ? `<a href="${esc(url)}">${esc(i.title)}</a>` : esc(i.title);
+    const fresh = i.d && days(i.d) <= 0 && days(i.d) > -8 ? '<span class="new">新着</span>' : '';
+    const past = i.u && days(i.u) < 0 ? ' past' : '';
+    return `<li class="row${past}">
+      <span class="date">${i.d ? esc(fmtFull(i.d)) : ''}</span>
+      <div><span class="kind k-${esc(i.kind)}">${esc(i.kind)}</span><h3>${title}</h3>${fresh}
+        <p class="sub">${[i.course, i.desc].filter(Boolean).map(esc).join('　｜　')}</p></div>
+      ${dueTag(i.u)}
+    </li>`;
+  }).join('');
+  empty.hidden = shown.length > 0;
+  empty.innerHTML = items.length
+    ? '<b>条件に合うものがありません</b>種類・科目・キーワードを変えてみてください。'
+    : '<b>まだ掲載している課題・資料はありません</b>授業で案内があると、ここに載ります。';
+}
+
+document.getElementById('kindChips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  kind = b.dataset.kind;
+  for (const x of e.currentTarget.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b);
+  draw();
+});
+courseSel.addEventListener('change', draw);
+document.getElementById('q').addEventListener('input', draw);
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
